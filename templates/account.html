@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Center | Sakhi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5ed;
+            color: #193c32;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #173d32;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-switch select {
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,.4);
+            background: white;
+            color: #193c32;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718078;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 25px rgba(25, 60, 50, 0.05);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #e5eee8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .profile h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .profile p {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce4dc;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            background: white;
+            color: #193c32;
+        }
+
+        input:focus {
+            border-color: #315f4d;
+            box-shadow: 0 0 0 3px rgba(49, 95, 77, 0.1);
+        }
+
+        input[readonly] {
+            background: #f1f4ef;
+            color: #65766b;
+            cursor: not-allowed;
+        }
+
+        .field-note {
+            display: block;
+            font-size: 12px;
+            color: #87928a;
+            margin-top: 6px;
+        }
+
+        button {
+            background: #214d3d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #163a2e;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e5f4e9;
+            color: #24613a;
+        }
+
+        .error {
+            background: #fff0ed;
+            color: #a33b2e;
+        }
+
+        .about-text {
+            color: #718078;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #849088;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .logout-button {
+            background: #a7473c;
+        }
+
+        .logout-button:hover {
+            background: #84352d;
+        }
+
+        footer {
+            text-align: center;
+            color: #89938d;
+            font-size: 13px;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 30px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✿ Sakhi</div>
+
+    <div class="header-right">
+
+        <div class="language-switch">
+            <span aria-hidden="true">🌐</span>
+
+            <select id="languageSelect" aria-label="Choose language"
+                    onchange="changeLanguage(this.value)">
+
+                <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+                <option value="ta" {% if language == 'ta' %}selected{% endif %}>தமிழ்</option>
+                <option value="hi" {% if language == 'hi' %}selected{% endif %}>हिन्दी</option>
+                <option value="te" {% if language == 'te' %}selected{% endif %}>తెలుగు</option>
+                <option value="kn" {% if language == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+                <option value="ml" {% if language == 'ml' %}selected{% endif %}>മലയാളം</option>
+                <option value="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option>
+                <option value="mr" {% if language == 'mr' %}selected{% endif %}>मराठी</option>
+
+            </select>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" data-i18n="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1 data-i18n="title">Account Center</h1>
+        <p data-i18n="subtitle">Manage your profile, security and account information.</p>
+    </div>
+
+    {% if success %}
+        <div class="message success" data-server-message>
+            {{ success }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="message error" data-server-message>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <section class="card">
+
+        <h2 data-i18n="yourProfile">Your Profile</h2>
+
+        <div class="profile">
+            <div class="avatar">👤</div>
+
+            <div>
+                <h3>{{ user_name }}</h3>
+                <p data-i18n="sakhiAccount">Your Sakhi account</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="personalInfo">Personal Information</h2>
+
+        <form method="POST" action="{{ url_for('update_profile') }}">
+
+            <div class="form-group">
+                <label for="full_name" data-i18n="fullName">Full Name</label>
+
+                <input type="text" id="full_name"
+                       value="{{ user_name }}" readonly>
+
+                <span class="field-note" data-i18n="nameNote">
+                    Your name is taken from your registration details.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone_number" data-i18n="mobile">Registered Mobile Number</label>
+
+                <input type="tel" id="phone_number"
+                       value="{{ phone_number }}" readonly>
+
+                <span class="field-note" data-i18n="mobileNote">
+                    Your registered mobile number cannot be edited here.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="email" data-i18n="email">Email Address</label>
+
+                <input type="email" id="email" name="email"
+                       data-placeholder="emailPlaceholder"
+                       placeholder="Enter your email address"
+                       value="{{ profile.email or '' }}"
+                       maxlength="254">
+            </div>
+
+            <div class="form-group">
+                <label for="date_of_birth" data-i18n="dob">Date of Birth</label>
+
+                <input type="date" id="date_of_birth"
+                       name="date_of_birth"
+                       value="{{ profile.date_of_birth or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="city" data-i18n="city">City</label>
+
+                <input type="text" id="city" name="city"
+                       data-placeholder="cityPlaceholder"
+                       placeholder="Enter your city"
+                       value="{{ profile.city or '' }}"
+                       maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="occupation" data-i18n="occupation">Occupation</label>
+
+                <input type="text" id="occupation" name="occupation"
+                       data-placeholder="occupationPlaceholder"
+                       placeholder="Enter your occupation"
+                       value="{{ profile.occupation or '' }}"
+                       maxlength="100">
+            </div>
+
+            <button type="submit" data-i18n="saveProfile">
+                Save Profile
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="accountInfo">Account Information</h2>
+
+        <div class="detail">
+            <div class="detail-label" data-i18n="accountCreated">
+                Account Created
+            </div>
+
+            <div class="detail-value">
+                {{ created_at or "Not available" }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label" data-i18n="accountType">
+                Account Type
+            </div>
+
+            <div class="detail-value" data-i18n="personalAccount">
+                Sakhi Personal Account
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="changePassword">Change Password</h2>
+
+        <p class="about-text" style="margin-bottom:20px;"
+           data-i18n="passwordDescription">
+            Update your password to help keep your account secure.
+        </p>
+
+        <form method="POST" action="{{ url_for('change_password') }}">
+
+            <div class="form-group">
+                <label for="current_password" data-i18n="currentPassword">
+                    Current Password
+                </label>
+
+                <input type="password" id="current_password"
+                       name="current_password" required
+                       autocomplete="current-password">
+            </div>
+
+            <div class="form-group">
+                <label for="new_password" data-i18n="newPassword">
+                    New Password
+                </label>
+
+                <input type="password" id="new_password"
+                       name="new_password" minlength="8"
+                       maxlength="128" required
+                       autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password" data-i18n="confirmPassword">
+                    Confirm New Password
+                </label>
+
+                <input type="password" id="confirm_password"
+                       name="confirm_password" minlength="8"
+                       maxlength="128" required
+                       autocomplete="new-password">
+            </div>
+
+            <button type="submit" data-i18n="updatePassword">
+                Update Password
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="security">Account Security</h2>
+
+        <div class="detail">
+            <div class="detail-label" data-i18n="authentication">
+                Authentication
+            </div>
+
+            <div class="detail-value" data-i18n="passwordProtected">
+                Password-protected account
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label" data-i18n="session">
+                Session
+            </div>
+
+            <div class="detail-value" data-i18n="protectedSession">
+                Protected login session
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="about">About Sakhi</h2>
+
+        <p class="about-text" data-i18n="aboutText">
+            Sakhi is your everyday money companion. It helps you
+            understand your income, expenses and savings through
+            a simple, accessible and multilingual experience.
+            Our goal is to make everyday money management easier
+            for everyone.
+        </p>
+
+    </section>
+
+    <section class="card">
+
+        <h2 data-i18n="signOut">Sign Out</h2>
+
+        <p class="about-text" style="margin-bottom:18px;"
+           data-i18n="signOutDescription">
+            Sign out of your Sakhi account on this device.
+        </p>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+
+            <button type="submit" class="logout-button"
+                    data-i18n="logout">
+                Log Out
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer data-i18n="footer">
+    Made with care · Sakhi
+</footer>
+
+<script>
+const translations = {
+
+    en: {
+        back: "← Back to Dashboard",
+        title: "Account Center",
+        subtitle: "Manage your profile, security and account information.",
+        yourProfile: "Your Profile",
+        sakhiAccount: "Your Sakhi account",
+        personalInfo: "Personal Information",
+        fullName: "Full Name",
+        nameNote: "Your name is taken from your registration details.",
+        mobile: "Registered Mobile Number",
+        mobileNote: "Your registered mobile number cannot be edited here.",
+        email: "Email Address",
+        emailPlaceholder: "Enter your email address",
+        dob: "Date of Birth",
+        city: "City",
+        cityPlaceholder: "Enter your city",
+        occupation: "Occupation",
+        occupationPlaceholder: "Enter your occupation",
+        saveProfile: "Save Profile",
+        accountInfo: "Account Information",
+        accountCreated: "Account Created",
+        accountType: "Account Type",
+        personalAccount: "Sakhi Personal Account",
+        changePassword: "Change Password",
+        passwordDescription: "Update your password to help keep your account secure.",
+        currentPassword: "Current Password",
+        newPassword: "New Password",
+        confirmPassword: "Confirm New Password",
+        updatePassword: "Update Password",
+        security: "Account Security",
+        authentication: "Authentication",
+        passwordProtected: "Password-protected account",
+        session: "Session",
+        protectedSession: "Protected login session",
+        about: "About Sakhi",
+        aboutText: "Sakhi is your everyday money companion. It helps you understand your income, expenses and savings through a simple, accessible and multilingual experience. Our goal is to make everyday money management easier for everyone.",
+        signOut: "Sign Out",
+        signOutDescription: "Sign out of your Sakhi account on this device.",
+        logout: "Log Out",
+        footer: "Made with care · Sakhi"
+    },
+
+    ta: {
+        back: "← டாஷ்போர்டுக்குத் திரும்பு",
+        title: "கணக்கு மையம்",
+        subtitle: "உங்கள் சுயவிவரம், பாதுகாப்பு மற்றும் கணக்குத் தகவல்களை நிர்வகிக்கவும்.",
+        yourProfile: "உங்கள் சுயவிவரம்",
+        sakhiAccount: "உங்கள் சகி கணக்கு",
+        personalInfo: "தனிப்பட்ட தகவல்கள்",
+        fullName: "முழுப் பெயர்",
+        nameNote: "உங்கள் பதிவு விவரங்களிலிருந்து பெயர் எடுக்கப்படுகிறது.",
+        mobile: "பதிவு செய்யப்பட்ட கைபேசி எண்",
+        mobileNote: "பதிவு செய்யப்பட்ட கைபேசி எண்ணை இங்கே மாற்ற முடியாது.",
+        email: "மின்னஞ்சல் முகவரி",
+        emailPlaceholder: "உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்",
+        dob: "பிறந்த தேதி",
+        city: "நகரம்",
+        cityPlaceholder: "உங்கள் நகரத்தை உள்ளிடவும்",
+        occupation: "தொழில்",
+        occupationPlaceholder: "உங்கள் தொழிலை உள்ளிடவும்",
+        saveProfile: "சுயவிவரத்தைச் சேமிக்கவும்",
+        accountInfo: "கணக்குத் தகவல்கள்",
+        accountCreated: "கணக்கு உருவாக்கப்பட்ட தேதி",
+        accountType: "கணக்கு வகை",
+        personalAccount: "சகி தனிப்பட்ட கணக்கு",
+        changePassword: "கடவுச்சொல்லை மாற்றவும்",
+        passwordDescription: "உங்கள் கணக்கைப் பாதுகாப்பாக வைத்திருக்க கடவுச்சொல்லைப் புதுப்பிக்கவும்.",
+        currentPassword: "தற்போதைய கடவுச்சொல்",
+        newPassword: "புதிய கடவுச்சொல்",
+        confirmPassword: "புதிய கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+        updatePassword: "கடவுச்சொல்லைப் புதுப்பிக்கவும்",
+        security: "கணக்குப் பாதுகாப்பு",
+        authentication: "அங்கீகாரம்",
+        passwordProtected: "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட கணக்கு",
+        session: "அமர்வு",
+        protectedSession: "பாதுகாப்பான உள்நுழைவு அமர்வு",
+        about: "சகி பற்றி",
+        aboutText: "சகி உங்கள் அன்றாட பண மேலாண்மைத் துணையாகும். எளிய, அணுகக்கூடிய மற்றும் பலமொழி அனுபவத்தின் மூலம் வருமானம், செலவுகள் மற்றும் சேமிப்புகளைப் புரிந்துகொள்ள உதவுகிறது. அனைவருக்கும் அன்றாட பண மேலாண்மையை எளிதாக்குவதே எங்கள் நோக்கம்.",
+        signOut: "வெளியேறுதல்",
+        signOutDescription: "இந்தச் சாதனத்தில் உள்ள உங்கள் சகி கணக்கிலிருந்து வெளியேறவும்.",
+        logout: "வெளியேறு",
+        footer: "அக்கறையுடன் உருவாக்கப்பட்டது · சகி"
+    },
+
+    hi: {
+        back: "← डैशबोर्ड पर वापस जाएँ",
+        title: "खाता केंद्र",
+        subtitle: "अपनी प्रोफ़ाइल, सुरक्षा और खाते की जानकारी प्रबंधित करें।",
+        yourProfile: "आपकी प्रोफ़ाइल",
+        sakhiAccount: "आपका सखी खाता",
+        personalInfo: "व्यक्तिगत जानकारी",
+        fullName: "पूरा नाम",
+        nameNote: "आपका नाम पंजीकरण विवरण से लिया गया है।",
+        mobile: "पंजीकृत मोबाइल नंबर",
+        mobileNote: "आपका पंजीकृत मोबाइल नंबर यहाँ नहीं बदला जा सकता।",
+        email: "ईमेल पता",
+        emailPlaceholder: "अपना ईमेल पता दर्ज करें",
+        dob: "जन्म तिथि",
+        city: "शहर",
+        cityPlaceholder: "अपना शहर दर्ज करें",
+        occupation: "व्यवसाय",
+        occupationPlaceholder: "अपना व्यवसाय दर्ज करें",
+        saveProfile: "प्रोफ़ाइल सहेजें",
+        accountInfo: "खाते की जानकारी",
+        accountCreated: "खाता बनाया गया",
+        accountType: "खाते का प्रकार",
+        personalAccount: "सखी व्यक्तिगत खाता",
+        changePassword: "पासवर्ड बदलें",
+        passwordDescription: "अपने खाते को सुरक्षित रखने के लिए पासवर्ड अपडेट करें।",
+        currentPassword: "वर्तमान पासवर्ड",
+        newPassword: "नया पासवर्ड",
+        confirmPassword: "नए पासवर्ड की पुष्टि करें",
+        updatePassword: "पासवर्ड अपडेट करें",
+        security: "खाता सुरक्षा",
+        authentication: "प्रमाणीकरण",
+        passwordProtected: "पासवर्ड से सुरक्षित खाता",
+        session: "सत्र",
+        protectedSession: "सुरक्षित लॉगिन सत्र",
+        about: "सखी के बारे में",
+        aboutText: "सखी आपका रोज़मर्रा का धन प्रबंधन साथी है। यह सरल और बहुभाषी अनुभव के माध्यम से आय, खर्च और बचत को समझने में मदद करता है।",
+        signOut: "साइन आउट",
+        signOutDescription: "इस डिवाइस पर अपने सखी खाते से साइन आउट करें।",
+        logout: "लॉग आउट",
+        footer: "स्नेह से बनाया गया · सखी"
+    },
+
+    te: {
+        back: "← డాష్‌బోర్డ్‌కు తిరిగి వెళ్ళండి",
+        title: "ఖాతా కేంద్రం",
+        subtitle: "మీ ప్రొఫైల్, భద్రత మరియు ఖాతా సమాచారాన్ని నిర్వహించండి.",
+        yourProfile: "మీ ప్రొఫైల్",
+        sakhiAccount: "మీ సఖి ఖాతా",
+        personalInfo: "వ్యక్తిగత సమాచారం",
+        fullName: "పూర్తి పేరు",
+        nameNote: "మీ పేరు నమోదు వివరాల నుండి తీసుకోబడింది.",
+        mobile: "నమోదు చేసిన మొబైల్ నంబర్",
+        mobileNote: "నమోదు చేసిన మొబైల్ నంబర్‌ను ఇక్కడ మార్చలేరు.",
+        email: "ఈమెయిల్ చిరునామా",
+        emailPlaceholder: "మీ ఈమెయిల్ చిరునామాను నమోదు చేయండి",
+        dob: "పుట్టిన తేదీ",
+        city: "నగరం",
+        cityPlaceholder: "మీ నగరాన్ని నమోదు చేయండి",
+        occupation: "వృత్తి",
+        occupationPlaceholder: "మీ వృత్తిని నమోదు చేయండి",
+        saveProfile: "ప్రొఫైల్‌ను సేవ్ చేయండి",
+        accountInfo: "ఖాతా సమాచారం",
+        accountCreated: "ఖాతా సృష్టించిన తేదీ",
+        accountType: "ఖాతా రకం",
+        personalAccount: "సఖి వ్యక్తిగత ఖాతా",
+        changePassword: "పాస్‌వర్డ్ మార్చండి",
+        passwordDescription: "మీ ఖాతాను సురక్షితంగా ఉంచడానికి పాస్‌వర్డ్‌ను నవీకరించండి.",
+        currentPassword: "ప్రస్తుత పాస్‌వర్డ్",
+        newPassword: "కొత్త పాస్‌వర్డ్",
+        confirmPassword: "కొత్త పాస్‌వర్డ్‌ను నిర్ధారించండి",
+        updatePassword: "పాస్‌వర్డ్‌ను నవీకరించండి",
+        security: "ఖాతా భద్రత",
+        authentication: "ప్రామాణీకరణ",
+        passwordProtected: "పాస్‌వర్డ్‌తో రక్షించబడిన ఖాతా",
+        session: "సెషన్",
+        protectedSession: "రక్షిత లాగిన్ సెషన్",
+        about: "సఖి గురించి",
+        aboutText: "సఖి మీ రోజువారీ ఆర్థిక సహచరి. సరళమైన మరియు బహుభాషా అనుభవం ద్వారా మీ ఆదాయం, ఖర్చులు మరియు పొదుపులను అర్థం చేసుకోవడంలో సహాయపడుతుంది.",
+        signOut: "సైన్ అవుట్",
+        signOutDescription: "ఈ పరికరంలో మీ సఖి ఖాతా నుండి సైన్ అవుట్ చేయండి.",
+        logout: "లాగ్ అవుట్",
+        footer: "శ్రద్ధతో రూపొందించబడింది · సఖి"
+    },
+
+    kn: {
+        back: "← ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+        title: "ಖಾತೆ ಕೇಂದ್ರ",
+        subtitle: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಭದ್ರತೆ ಮತ್ತು ಖಾತೆ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ.",
+        yourProfile: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್",
+        sakhiAccount: "ನಿಮ್ಮ ಸಖಿ ಖಾತೆ",
+        personalInfo: "ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ",
+        fullName: "ಪೂರ್ಣ ಹೆಸರು",
+        nameNote: "ನಿಮ್ಮ ಹೆಸರನ್ನು ನೋಂದಣಿ ವಿವರಗಳಿಂದ ಪಡೆಯಲಾಗಿದೆ.",
+        mobile: "ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        mobileNote: "ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ಇಲ್ಲಿ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        email: "ಇಮೇಲ್ ವಿಳಾಸ",
+        emailPlaceholder: "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ",
+        dob: "ಜನ್ಮ ದಿನಾಂಕ",
+        city: "ನಗರ",
+        cityPlaceholder: "ನಿಮ್ಮ ನಗರವನ್ನು ನಮೂದಿಸಿ",
+        occupation: "ಉದ್ಯೋಗ",
+        occupationPlaceholder: "ನಿಮ್ಮ ಉದ್ಯೋಗವನ್ನು ನಮೂದಿಸಿ",
+        saveProfile: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ",
+        accountInfo: "ಖಾತೆ ಮಾಹಿತಿ",
+        accountCreated: "ಖಾತೆ ರಚಿಸಿದ ದಿನಾಂಕ",
+        accountType: "ಖಾತೆಯ ಪ್ರಕಾರ",
+        personalAccount: "ಸಖಿ ವೈಯಕ್ತಿಕ ಖಾತೆ",
+        changePassword: "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ",
+        passwordDescription: "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಿ.",
+        currentPassword: "ಪ್ರಸ್ತುತ ಪಾಸ್‌ವರ್ಡ್",
+        newPassword: "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್",
+        confirmPassword: "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+        updatePassword: "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಿ",
+        security: "ಖಾತೆ ಭದ್ರತೆ",
+        authentication: "ದೃಢೀಕರಣ",
+        passwordProtected: "ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ರಕ್ಷಿಸಲಾದ ಖಾತೆ",
+        session: "ಸೆಷನ್",
+        protectedSession: "ರಕ್ಷಿತ ಲಾಗಿನ್ ಸೆಷನ್",
+        about: "ಸಖಿ ಬಗ್ಗೆ",
+        aboutText: "ಸಖಿ ನಿಮ್ಮ ದೈನಂದಿನ ಹಣಕಾಸಿನ ಸಹಚರಿ. ಸರಳ ಮತ್ತು ಬಹುಭಾಷಾ ಅನುಭವದ ಮೂಲಕ ಆದಾಯ, ವೆಚ್ಚ ಮತ್ತು ಉಳಿತಾಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+        signOut: "ಸೈನ್ ಔಟ್",
+        signOutDescription: "ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಸಖಿ ಖಾತೆಯಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಿ.",
+        logout: "ಲಾಗ್ ಔಟ್",
+        footer: "ಕಾಳಜಿಯಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ · ಸಖಿ"
+    },
+
+    ml: {
+        back: "← ഡാഷ്ബോർഡിലേക്ക് മടങ്ങുക",
+        title: "അക്കൗണ്ട് കേന്ദ്രം",
+        subtitle: "നിങ്ങളുടെ പ്രൊഫൈൽ, സുരക്ഷ, അക്കൗണ്ട് വിവരങ്ങൾ നിയന്ത്രിക്കുക.",
+        yourProfile: "നിങ്ങളുടെ പ്രൊഫൈൽ",
+        sakhiAccount: "നിങ്ങളുടെ സഖി അക്കൗണ്ട്",
+        personalInfo: "വ്യക്തിഗത വിവരങ്ങൾ",
+        fullName: "പൂർണ്ണ പേര്",
+        nameNote: "നിങ്ങളുടെ രജിസ്ട്രേഷൻ വിവരങ്ങളിൽ നിന്നാണ് പേര് ലഭിക്കുന്നത്.",
+        mobile: "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ",
+        mobileNote: "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ ഇവിടെ മാറ്റാൻ കഴിയില്ല.",
+        email: "ഇമെയിൽ വിലാസം",
+        emailPlaceholder: "നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകുക",
+        dob: "ജനന തീയതി",
+        city: "നഗരം",
+        cityPlaceholder: "നിങ്ങളുടെ നഗരം നൽകുക",
+        occupation: "തൊഴിൽ",
+        occupationPlaceholder: "നിങ്ങളുടെ തൊഴിൽ നൽകുക",
+        saveProfile: "പ്രൊഫൈൽ സംരക്ഷിക്കുക",
+        accountInfo: "അക്കൗണ്ട് വിവരങ്ങൾ",
+        accountCreated: "അക്കൗണ്ട് സൃഷ്ടിച്ച തീയതി",
+        accountType: "അക്കൗണ്ട് തരം",
+        personalAccount: "സഖി വ്യക്തിഗത അക്കൗണ്ട്",
+        changePassword: "പാസ്‌വേഡ് മാറ്റുക",
+        passwordDescription: "നിങ്ങളുടെ അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ പാസ്‌വേഡ് പുതുക്കുക.",
+        currentPassword: "നിലവിലെ പാസ്‌വേഡ്",
+        newPassword: "പുതിയ പാസ്‌വേഡ്",
+        confirmPassword: "പുതിയ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+        updatePassword: "പാസ്‌വേഡ് പുതുക്കുക",
+        security: "അക്കൗണ്ട് സുരക്ഷ",
+        authentication: "പ്രാമാണീകരണം",
+        passwordProtected: "പാസ്‌വേഡ് സംരക്ഷിത അക്കൗണ്ട്",
+        session: "സെഷൻ",
+        protectedSession: "സുരക്ഷിത ലോഗിൻ സെഷൻ",
+        about: "സഖിയെക്കുറിച്ച്",
+        aboutText: "സഖി നിങ്ങളുടെ ദൈനംദിന സാമ്പത്തിക കൂട്ടുകാരിയാണ്. ലളിതവും ബഹുഭാഷാ അനുഭവത്തിലൂടെയും വരുമാനം, ചെലവുകൾ, സമ്പാദ്യം എന്നിവ മനസ്സിലാക്കാൻ സഹായിക്കുന്നു.",
+        signOut: "പുറത്തുകടക്കുക",
+        signOutDescription: "ഈ ഉപകരണത്തിലെ നിങ്ങളുടെ സഖി അക്കൗണ്ടിൽ നിന്ന് പുറത്തുകടക്കുക.",
+        logout: "ലോഗ് ഔട്ട്",
+        footer: "കരുതലോടെ നിർമ്മിച്ചത് · സഖി"
+    },
+
+    bn: {
+        back: "← ড্যাশবোর্ডে ফিরে যান",
+        title: "অ্যাকাউন্ট কেন্দ্র",
+        subtitle: "আপনার প্রোফাইল, নিরাপত্তা এবং অ্যাকাউন্টের তথ্য পরিচালনা করুন।",
+        yourProfile: "আপনার প্রোফাইল",
+        sakhiAccount: "আপনার সখী অ্যাকাউন্ট",
+        personalInfo: "ব্যক্তিগত তথ্য",
+        fullName: "পুরো নাম",
+        nameNote: "আপনার নাম নিবন্ধনের তথ্য থেকে নেওয়া হয়েছে।",
+        mobile: "নিবন্ধিত মোবাইল নম্বর",
+        mobileNote: "নিবন্ধিত মোবাইল নম্বর এখানে পরিবর্তন করা যাবে না।",
+        email: "ইমেল ঠিকানা",
+        emailPlaceholder: "আপনার ইমেল ঠিকানা লিখুন",
+        dob: "জন্ম তারিখ",
+        city: "শহর",
+        cityPlaceholder: "আপনার শহর লিখুন",
+        occupation: "পেশা",
+        occupationPlaceholder: "আপনার পেশা লিখুন",
+        saveProfile: "প্রোফাইল সংরক্ষণ করুন",
+        accountInfo: "অ্যাকাউন্টের তথ্য",
+        accountCreated: "অ্যাকাউন্ট তৈরির তারিখ",
+        accountType: "অ্যাকাউন্টের ধরন",
+        personalAccount: "সখী ব্যক্তিগত অ্যাকাউন্ট",
+        changePassword: "পাসওয়ার্ড পরিবর্তন করুন",
+        passwordDescription: "আপনার অ্যাকাউন্ট সুরক্ষিত রাখতে পাসওয়ার্ড আপডেট করুন।",
+        currentPassword: "বর্তমান পাসওয়ার্ড",
+        newPassword: "নতুন পাসওয়ার্ড",
+        confirmPassword: "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+        updatePassword: "পাসওয়ার্ড আপডেট করুন",
+        security: "অ্যাকাউন্ট নিরাপত্তা",
+        authentication: "প্রমাণীকরণ",
+        passwordProtected: "পাসওয়ার্ড-সুরক্ষিত অ্যাকাউন্ট",
+        session: "সেশন",
+        protectedSession: "সুরক্ষিত লগইন সেশন",
+        about: "সখী সম্পর্কে",
+        aboutText: "সখী আপনার দৈনন্দিন অর্থ ব্যবস্থাপনার সঙ্গী। সহজ এবং বহুভাষিক অভিজ্ঞতার মাধ্যমে আয়, ব্যয় এবং সঞ্চয় বুঝতে সাহায্য করে।",
+        signOut: "সাইন আউট",
+        signOutDescription: "এই ডিভাইসে আপনার সখী অ্যাকাউন্ট থেকে সাইন আউট করুন।",
+        logout: "লগ আউট",
+        footer: "যত্ন সহকারে তৈরি · সখী"
+    },
+
+    mr: {
+        back: "← डॅशबोर्डवर परत जा",
+        title: "खाते केंद्र",
+        subtitle: "तुमचे प्रोफाइल, सुरक्षा आणि खाते माहिती व्यवस्थापित करा.",
+        yourProfile: "तुमचे प्रोफाइल",
+        sakhiAccount: "तुमचे सखी खाते",
+        personalInfo: "वैयक्तिक माहिती",
+        fullName: "पूर्ण नाव",
+        nameNote: "तुमचे नाव नोंदणीच्या तपशीलांमधून घेतले आहे.",
+        mobile: "नोंदणीकृत मोबाइल क्रमांक",
+        mobileNote: "नोंदणीकृत मोबाइल क्रमांक येथे बदलता येणार नाही.",
+        email: "ईमेल पत्ता",
+        emailPlaceholder: "तुमचा ईमेल पत्ता प्रविष्ट करा",
+        dob: "जन्मतारीख",
+        city: "शहर",
+        cityPlaceholder: "तुमचे शहर प्रविष्ट करा",
+        occupation: "व्यवसाय",
+        occupationPlaceholder: "तुमचा व्यवसाय प्रविष्ट करा",
+        saveProfile: "प्रोफाइल जतन करा",
+        accountInfo: "खाते माहिती",
+        accountCreated: "खाते तयार केल्याची तारीख",
+        accountType: "खात्याचा प्रकार",
+        personalAccount: "सखी वैयक्तिक खाते",
+        changePassword: "पासवर्ड बदला",
+        passwordDescription: "तुमचे खाते सुरक्षित ठेवण्यासाठी पासवर्ड अद्यतनित करा.",
+        currentPassword: "सध्याचा पासवर्ड",
+        newPassword: "नवीन पासवर्ड",
+        confirmPassword: "नवीन पासवर्डची पुष्टी करा",
+        updatePassword: "पासवर्ड अद्यतनित करा",
+        security: "खाते सुरक्षा",
+        authentication: "प्रमाणीकरण",
+        passwordProtected: "पासवर्ड-संरक्षित खाते",
+        session: "सत्र",
+        protectedSession: "सुरक्षित लॉगिन सत्र",
+        about: "सखीबद्दल",
+        aboutText: "सखी ही तुमची दैनंदिन आर्थिक सोबती आहे. सोप्या आणि बहुभाषिक अनुभवातून उत्पन्न, खर्च आणि बचत समजून घेण्यास मदत करते.",
+        signOut: "साइन आउट",
+        signOutDescription: "या डिव्हाइसवरून तुमच्या सखी खात्यातून साइन आउट करा.",
+        logout: "लॉग आउट",
+        footer: "काळजीपूर्वक तयार केले · सखी"
+    }
+
+};
+
+function applyTranslations(language) {
+
+    const selected = translations[language] || translations.en;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-placeholder]").forEach(element => {
+
+        const key = element.getAttribute("data-placeholder");
+
+        if (selected[key]) {
+            element.placeholder = selected[key];
+        }
+
+    });
+
+}
+
+async function changeLanguage(language) {
+
+    const selector = document.getElementById("languageSelect");
+
+    try {
+
+        const response = await fetch("{{ url_for('set_language') }}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                language: language
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Language update failed");
+        }
+
+        applyTranslations(language);
+
+    } catch (error) {
+
+        alert("Unable to change language. Please try again.");
+
+        selector.value = "{{ language }}";
+
+    }
+
+}
+
+applyTranslations("{{ language }}");
+</script>
+
+</body>
+</html>

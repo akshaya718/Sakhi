@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sakhi | Your Everyday Money Companion</title>
+
+    <meta name="description"
+          content="Sakhi is your multilingual money companion. Learn, record and understand everyday finances in your preferred language.">
+
+    <meta name="theme-color" content="#17243d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% if not session.get('language') %}
+
+<section class="language-screen" id="languageScreen">
+
+    <div class="language-card">
+
+        <div class="language-brand">
+            <span class="brand-icon">✿</span>
+            <span>Sakhi</span>
+        </div>
+
+        <div class="language-heading">
+
+            <span class="eyebrow" data-i18n="welcomeEyebrow">
+                WELCOME TO SAKHI
+            </span>
+
+            <h1 data-language-heading>
+                Choose your preferred language
+            </h1>
+
+            <p data-language-description>
+                Let's make your money journey simple.
+                Choose the language you feel comfortable with.
+            </p>
+
+        </div>
+
+        <div class="language-grid">
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('ta', this)"
+                    aria-label="Choose Tamil">
+                <span class="language-native">தமிழ்</span>
+                <span class="language-english">Tamil</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('hi', this)"
+                    aria-label="Choose Hindi">
+                <span class="language-native">हिन्दी</span>
+                <span class="language-english">Hindi</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('en', this)"
+                    aria-label="Choose English">
+                <span class="language-native">English</span>
+                <span class="language-english">English</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('te', this)"
+                    aria-label="Choose Telugu">
+                <span class="language-native">తెలుగు</span>
+                <span class="language-english">Telugu</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('kn', this)"
+                    aria-label="Choose Kannada">
+                <span class="language-native">ಕನ್ನಡ</span>
+                <span class="language-english">Kannada</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('ml', this)"
+                    aria-label="Choose Malayalam">
+                <span class="language-native">മലയാളം</span>
+                <span class="language-english">Malayalam</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('bn', this)"
+                    aria-label="Choose Bengali">
+                <span class="language-native">বাংলা</span>
+                <span class="language-english">Bengali</span>
+            </button>
+
+            <button class="language-option" type="button"
+                    onclick="chooseLanguage('mr', this)"
+                    aria-label="Choose Marathi">
+                <span class="language-native">मराठी</span>
+                <span class="language-english">Marathi</span>
+            </button>
+
+        </div>
+
+        <button class="primary-btn language-continue"
+                id="continueButton"
+                type="button"
+                onclick="continueToSakhi()"
+                data-i18n="continue"
+                disabled>
+            Continue →
+        </button>
+
+        <p class="language-footer" data-language-footer>
+            Your language. Your comfort. Your Sakhi.
+        </p>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="{{ url_for('home_page') }}"
+       class="brand"
+       aria-label="Sakhi home">
+
+        <span class="brand-icon">✿</span>
+        <span>Sakhi</span>
+
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="#home" data-i18n="navHome">Home</a>
+
+        <a href="#about" data-i18n="navAbout">About us</a>
+
+        <a href="#features" data-i18n="navFeatures">Our Services</a>
+
+        <a href="{{ url_for('account') }}" class="account-nav-link">
+            👤 Account Center
+        </a>
+
+    </nav>
+
+    <!-- LANGUAGE SETTINGS ARE SEPARATE -->
+
+    <div class="language-switch">
+
+        <span aria-hidden="true">🌐</span>
+
+        <select id="languageSelect"
+                onchange="selectLanguage(this.value)"
+                aria-label="Choose your language">
+
+            <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+            <option value="ta" {% if language == 'ta' %}selected{% endif %}>தமிழ்</option>
+            <option value="hi" {% if language == 'hi' %}selected{% endif %}>हिन्दी</option>
+            <option value="te" {% if language == 'te' %}selected{% endif %}>తెలుగు</option>
+            <option value="kn" {% if language == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+            <option value="ml" {% if language == 'ml' %}selected{% endif %}>മലയാളം</option>
+            <option value="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option>
+            <option value="mr" {% if language == 'mr' %}selected{% endif %}>मराठी</option>
+
+        </select>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow" data-i18n="eyebrow">
+                YOUR EVERYDAY MONEY COMPANION
+            </span>
+
+            <h1 data-i18n="heading">
+                Your money. Your voice. Your future.
+            </h1>
+
+            <p class="hero-description" data-i18n="intro">
+                Managing money doesn't have to be complicated.
+                Speak in your own language, keep track of your money
+                and learn one step at a time.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn"
+                        type="button"
+                        onclick="startSakhi()">
+
+                    <span data-i18n="start">Get Started →</span>
+
+                </button>
+
+                <a href="#features"
+                   class="secondary-btn"
+                   data-i18n="explore">
+                    Explore Sakhi
+                </a>
+
+            </div>
+
+            <p class="trust-note" data-i18n="note">
+                Simple • Friendly • In your language
+            </p>
+
+            <div class="hero-highlights">
+
+                <span data-i18n="badgeEasy">🌿 Easy to use</span>
+                <span data-i18n="badgeVoice">🎙️ Voice-first</span>
+                <span data-i18n="badgeMulti">🌐 Multilingual</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image-container">
+
+            <img
+                src="https://thumbs.dreamstime.com/b/happy-smiling-indian-middle-aged-woman-using-mobile-phone-home-concept-technology-social-media-sharing-communication-296223940.jpg"
+                alt="Indian woman using her smartphone"
+                class="hero-image"
+            >
+
+            <div class="image-note">
+
+                <span class="note-icon">🌱</span>
+
+                <div>
+
+                    <strong data-i18n="imageTitle">
+                        Your journey matters
+                    </strong>
+
+                    <small data-i18n="imageSubtitle">
+                        Take one small step today
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1735975825578-c1794e457ca5?auto=format&fit=crop&w=1000&q=85"
+                alt="Portrait of an Indian woman in traditional clothing"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div class="about-content">
+
+            <span class="eyebrow" data-i18n="why">
+                WHY SAKHI?
+            </span>
+
+            <h2 data-i18n="aboutHeading">
+                Technology should speak your language.
+            </h2>
+
+            <p data-i18n="aboutText">
+                Sakhi makes everyday money management easier
+                through voice, simple explanations and helpful learning.
+            </p>
+
+            <div class="about-points">
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="point1">Your preferred language</p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="point2">Simple everyday interactions</p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="point3">Learning at your own pace</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+
+            <span class="eyebrow" data-i18n="features">
+                WHAT YOU CAN DO
+            </span>
+
+            <h2 data-i18n="featureHeading">
+                A little help for every money decision
+            </h2>
+
+            <p data-i18n="featureDescription">
+                Everything you need to understand and manage your money.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <img
+                    src="https://cdn.prod.website-files.com/66da8463f581814692709dcc/69312ff05b9261d61e1d266f_69c9c99e.png"
+                    alt="Indian women learning together with a digital tablet"
+                    loading="lazy"
+                >
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">🎙️</span>
+
+                    <h3 data-i18n="voice">Speak and record</h3>
+
+                    <p data-i18n="voiceText">
+                        Record your daily income and expenses using your voice.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <img
+                    src="https://ujsindia.in/ujsassets/img/gallery/14.JPG"
+                    alt="Indian women learning together using a laptop"
+                    loading="lazy"
+                >
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">💰</span>
+
+                    <h3 data-i18n="money">Understand your money</h3>
+
+                    <p data-i18n="moneyText">
+                        See simple summaries of the money you record.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <img
+                    src="https://www.tata.com/content/dam/tata/images/newsroom/community/desktop/tata-access-citizen-entitlements_secondary2_942.jpg"
+                    alt="Indian women participating in a community learning session"
+                    loading="lazy"
+                >
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">🌱</span>
+
+                    <h3 data-i18n="savings">Set savings goals</h3>
+
+                    <p data-i18n="savingsText">
+                        Create a savings goal and follow your progress.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <img
+                    src="https://edifyfoundation.org.in/assets/images/t3.jpg"
+                    alt="Indian women taking part in a group learning activity"
+                    loading="lazy"
+                >
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">📚</span>
+
+                    <h3 data-i18n="learn">Learn with Sakhi</h3>
+
+                    <p data-i18n="learnText">
+                        Explore easy audio lessons about everyday financial topics.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI MENTOR SECTION -->
+
+    <section class="mentor-section">
+
+        <div class="mentor-content">
+
+            <span class="eyebrow" data-i18n="mentorEyebrow">
+                YOUR FRIENDLY MONEY GUIDE
+            </span>
+
+            <h2 data-i18n="mentorHeading">
+                Questions about money? Just ask Sakhi.
+            </h2>
+
+            <p data-i18n="mentorText">
+                Sakhi's AI mentor helps explain everyday financial
+                concepts in simple language.
+            </p>
+
+            <div class="about-points">
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="mentorPoint1">
+                        Ask questions in your preferred language
+                    </p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="mentorPoint2">
+                        Get simple explanations
+                    </p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-i18n="mentorPoint3">
+                        Use voice or text to communicate
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="startSakhi()">
+
+                <span data-i18n="mentorButton">Meet your Sakhi →</span>
+
+            </button>
+
+        </div>
+
+        <div class="mentor-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1735975825578-c1794e457ca5?auto=format&fit=crop&w=1000&q=85"
+                alt="Indian woman in traditional attire"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+
+    <section class="closing-section">
+
+        <div class="closing-content">
+
+            <span class="closing-symbol">✿</span>
+
+            <h2 data-i18n="closing">
+                Your journey to financial confidence starts here.
+            </h2>
+
+            <p data-i18n="closingText">
+                Start small. Learn something new. Grow with confidence.
+            </p>
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="startSakhi()">
+
+                <span data-i18n="closingButton">Start with Sakhi →</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="{{ url_for('home_page') }}" class="footer-brand">
+        ✿ Sakhi
+    </a>
+
+    <p data-i18n="footer">
+        Save, learn and grow with confidence.
+    </p>
+
+    <small data-i18n="footerNote">
+        Designed to make everyday financial learning simpler.
+    </small>
+
+</footer>
+
+{% endif %}
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,2304 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sakhi | Your Money Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .dashboard-nav-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .account-center-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border: 1px solid #dce8df;
+            border-radius: 12px;
+            color: #245b43;
+            background: #f5faf6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .account-center-link:hover {
+            background: #e8f3eb;
+            transform: translateY(-1px);
+        }
+
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .language-switch select {
+            max-width: 130px;
+        }
+
+        /* AI MENTOR CHAT */
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 15px 5px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-message {
+            max-width: 85%;
+            padding: 13px 16px;
+            border-radius: 16px;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+            background: #f0f6f1;
+            color: #245b43;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            background: #245b43;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.loading {
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .mentor-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mentor-input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mentor-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .mentor-note {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        /* MENTOR VOICE CONTROLS */
+
+        .mentor-voice-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .mentor-voice-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 11px 17px;
+            background: #e7f3ed;
+            color: #245b43;
+            border: 1px solid #c9e6d5;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .mentor-voice-button:hover:not(:disabled) {
+            background: #d6eadf;
+            transform: translateY(-1px);
+        }
+
+        .mentor-voice-button.listening {
+            background: #fff0eb;
+            color: #a34e35;
+            border-color: #e9c9b9;
+        }
+
+        .mentor-voice-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .mentor-stop-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 40px;
+            padding: 8px 13px;
+            background: #fff0eb;
+            color: #a34e35;
+            border: 1px solid #e9c9b9;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .mentor-stop-button:hover:not(:disabled) {
+            background: #a34e35;
+            color: white;
+        }
+
+        .mentor-stop-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .mentor-voice-status {
+            min-height: 20px;
+            margin-top: 9px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .mentor-message-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 9px;
+        }
+
+        .mentor-speak-button {
+            padding: 6px 10px;
+            background: rgba(8, 127, 130, 0.10);
+            color: #245b43;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mentor-speak-button:hover {
+            background: rgba(8, 127, 130, 0.18);
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-topbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .dashboard-topbar-right {
+                width: 100%;
+            }
+
+            .dashboard-nav-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .account-center-link,
+            .secondary-btn,
+            .logout-btn {
+                font-size: 12px;
+                padding: 9px 11px;
+            }
+
+            .mentor-form {
+                flex-wrap: wrap;
+            }
+
+            .mentor-input {
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .chat-message {
+                max-width: 95%;
+            }
+
+            .mentor-voice-controls {
+                width: 100%;
+            }
+
+            .mentor-voice-button {
+                flex: 1;
+            }
+
+            .mentor-stop-button {
+                min-width: 75px;
+            }
+
+            .mentor-form button {
+                width: 100%;
+                min-height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+<header class="dashboard-topbar">
+
+    <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-icon">✿</span> Sakhi
+    </a>
+
+    <div class="dashboard-topbar-right">
+
+        <div class="dashboard-nav-actions">
+
+            <div class="language-switch">
+                <span>🌐</span>
+
+                <select id="languageSelect"
+                        onchange="selectLanguage(this.value)"
+                        aria-label="Language settings">
+
+                    <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+                    <option value="ta" {% if language == 'ta' %}selected{% endif %}>தமிழ்</option>
+                    <option value="hi" {% if language == 'hi' %}selected{% endif %}>हिन्दी</option>
+                    <option value="te" {% if language == 'te' %}selected{% endif %}>తెలుగు</option>
+                    <option value="kn" {% if language == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+                    <option value="ml" {% if language == 'ml' %}selected{% endif %}>മലയാളം</option>
+                    <option value="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option>
+                    <option value="mr" {% if language == 'mr' %}selected{% endif %}>मराठी</option>
+
+                </select>
+            </div>
+
+            <a href="{{ url_for('account') }}"
+               class="account-center-link">
+
+                <span>👤</span>
+                <span>Account Center</span>
+
+            </a>
+
+            <a href="{{ url_for('home') }}"
+               class="secondary-btn"
+               data-i18n="homeButton">
+
+                Home
+
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  class="logout-form">
+
+                <button type="submit" class="logout-btn">
+                    <span>↪</span> Log out
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <section class="welcome-area">
+
+        <span class="eyebrow" style="color:#e5b69e;"
+              data-i18n="dashboardEyebrow">
+            YOUR PERSONAL MONEY SPACE
+        </span>
+
+        <h1 data-i18n="welcomeTitle">
+            Vanakkam! Welcome to Sakhi 🌿
+        </h1>
+
+        <p data-i18n="welcomeText">
+            A simple space to record, understand and learn about your everyday money.
+        </p>
+
+    </section>
+
+
+    <div class="dashboard-container">
+
+        <!-- MONEY SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card income">
+
+                <span data-i18n="incomeLabel">
+                    💚 INCOME RECORDED
+                </span>
+
+                <strong id="incomeTotal">₹0</strong>
+
+            </div>
+
+            <div class="summary-card expense">
+
+                <span data-i18n="expenseLabel">
+                    🧡 EXPENSE RECORDED
+                </span>
+
+                <strong id="expenseTotal">₹0</strong>
+
+            </div>
+
+            <div class="summary-card balance">
+
+                <span data-i18n="balanceLabel">
+                    🌱 REMAINING BALANCE
+                </span>
+
+                <strong id="balanceTotal">₹0</strong>
+
+            </div>
+
+        </section>
+
+
+        <div class="dashboard-grid">
+
+            <!-- VOICE RECORDING -->
+
+            <section class="panel voice-panel">
+
+                <span class="eyebrow"
+                      style="color:#e5b69e;"
+                      data-i18n="voiceEyebrow">
+
+                    YOUR VOICE MATTERS
+
+                </span>
+
+                <h2 data-i18n="dashboardVoiceTitle">
+                    Just speak. Sakhi listens.
+                </h2>
+
+                <p data-i18n="voiceExample">
+                    Try saying: "I earned 500 rupees today."
+                </p>
+
+                <div class="voice-orb">
+
+                    <button class="voice-button"
+                            id="voiceButton"
+                            type="button"
+                            aria-label="Start voice recording">
+
+                        🎙️
+
+                    </button>
+
+                </div>
+
+                <p id="voiceStatus" class="voice-status" aria-live="polite">
+                    Tap the microphone to try voice input.
+                </p>
+
+                <div id="voiceTranscript" class="voice-transcript"></div>
+
+                <div id="confirmArea" class="confirm-area">
+
+                    <strong>Review your voice entry</strong>
+
+                    <p id="confirmText"></p>
+
+                    <div class="form-field">
+
+                        <label for="voiceTransactionType">
+                            Transaction type
+                        </label>
+
+                        <select id="voiceTransactionType" required>
+
+                            <option value="">Select transaction type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="voiceTransactionAmount">
+                            Amount (₹)
+                        </label>
+
+                        <input id="voiceTransactionAmount"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter amount">
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="voiceTransactionDescription">
+                            Description
+                        </label>
+
+                        <input id="voiceTransactionDescription"
+                               type="text"
+                               maxlength="200"
+                               placeholder="Enter description">
+
+                    </div>
+
+                    <div class="confirm-actions">
+
+                        <button class="confirm-save"
+                                id="confirmButton"
+                                type="button">
+
+                            Use these details
+
+                        </button>
+
+                        <button class="confirm-cancel"
+                                id="cancelButton"
+                                type="button">
+
+                            Cancel
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p style="font-size:11px; margin-top:15px; color:#d5e5dc;">
+
+                    Sakhi uses AI to understand your natural language.
+                    Please review the result before saving.
+
+                </p>
+
+            </section>
+
+
+            <!-- MANUAL TRANSACTION FORM -->
+
+            <section class="panel">
+
+                <h2 data-i18n="transactionTitle">
+                    Record your money
+                </h2>
+
+                <p class="panel-description" data-i18n="transactionDescription">
+                    You can also enter your income or expenses manually.
+                </p>
+
+                <form id="transactionForm" class="dashboard-form">
+
+                    <div class="form-field">
+
+                        <label for="transactionType" data-i18n="transactionType">
+                            What would you like to record?
+                        </label>
+
+                        <select id="transactionType" required>
+
+                            <option value="income" data-i18n="incomeOption">
+                                Income
+                            </option>
+
+                            <option value="expense" data-i18n="expenseOption">
+                                Expense
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="transactionAmount" data-i18n="amountLabel">
+                            Amount (₹)
+                        </label>
+
+                        <input id="transactionAmount"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter amount"
+                               data-i18n-placeholder="amountPlaceholder"
+                               required>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="transactionNote" data-i18n="descriptionLabel">
+                            Description
+                        </label>
+
+                        <input id="transactionNote"
+                               type="text"
+                               maxlength="200"
+                               placeholder="Example: Vegetable sales"
+                               data-i18n-placeholder="descriptionPlaceholder"
+                               required>
+
+                    </div>
+
+                    <button class="primary-btn form-submit"
+                            id="addTransactionButton"
+                            type="submit"
+                            data-i18n="addButton">
+
+                        + Add entry
+
+                    </button>
+
+                </form>
+
+                <p id="transactionMessage"
+                   class="notice"
+                   aria-live="polite"></p>
+
+            </section>
+
+        </div>
+
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="panel dashboard-section">
+
+            <h2>📋 Recent Transactions</h2>
+
+            <p class="panel-description">
+                Your saved income and expense records.
+            </p>
+
+            <div id="savedTransactions" aria-live="polite">
+                <p>Loading your transactions...</p>
+            </div>
+
+        </section>
+
+
+        <!-- SAVINGS GOAL -->
+
+        <section class="panel dashboard-section">
+
+            <h2 data-i18n="savingsTitle">
+                🌱 My savings goal
+            </h2>
+
+            <p class="panel-description" data-i18n="savingsDescription">
+                Choose a goal and follow your progress one step at a time.
+            </p>
+
+            <div class="form-field">
+
+                <label for="goalName" data-i18n="goalNameLabel">
+                    My goal
+                </label>
+
+                <input id="goalName"
+                       type="text"
+                       placeholder="Example: Education"
+                       data-i18n-placeholder="goalPlaceholder">
+
+            </div>
+
+            <div class="goal-meta" style="margin-top:15px;">
+
+                <span id="goalLabel" data-i18n="goalProgress">
+                    Your savings progress
+                </span>
+
+                <strong id="goalPercent">0%</strong>
+
+            </div>
+
+            <div class="goal-progress">
+                <div id="goalBar"></div>
+            </div>
+
+            <div class="goal-meta">
+
+                <span id="goalSaved" data-i18n="savedDefault">
+                    Saved: ₹0
+                </span>
+
+                <span id="goalTarget" data-i18n="targetDefault">
+                    Target: ₹0
+                </span>
+
+            </div>
+
+            <form id="goalForm" class="goal-form">
+
+                <div class="form-field">
+
+                    <label for="goalTargetInput" data-i18n="targetLabel">
+                        Savings target (₹)
+                    </label>
+
+                    <input id="goalTargetInput"
+                           type="number"
+                           min="1"
+                           required>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="goalSavedInput" data-i18n="savedLabel">
+                        Amount saved so far (₹)
+                    </label>
+
+                    <input id="goalSavedInput"
+                           type="number"
+                           min="0"
+                           value="0"
+                           required>
+
+                </div>
+
+                <button class="primary-btn"
+                        type="submit"
+                        data-i18n="updateGoalButton">
+
+                    Update my goal
+
+                </button>
+
+            </form>
+
+            <p id="goalMessage" class="notice" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- FINANCIAL LEARNING -->
+
+        <section class="panel dashboard-section">
+
+            <h2 data-i18n="lessonsTitle">
+                📚 Learn something new
+            </h2>
+
+            <p class="panel-description" data-i18n="lessonsDescription">
+                Simple topics to help you understand everyday money matters.
+            </p>
+
+            <div class="lesson-list">
+
+                <article class="lesson-item">
+
+                    <div class="lesson-icon">💰</div>
+
+                    <div>
+
+                        <h3 data-i18n="lesson1Title">
+                            Understanding income and expenses
+                        </h3>
+
+                        <p data-i18n="lesson1Description">
+                            Learn the difference between money coming in and going out.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            onclick="readLesson(0)"
+                            data-i18n="listenButton">
+
+                        Listen
+
+                    </button>
+
+                </article>
+
+                <article class="lesson-item">
+
+                    <div class="lesson-icon">🌱</div>
+
+                    <div>
+
+                        <h3 data-i18n="lesson2Title">
+                            Starting a savings habit
+                        </h3>
+
+                        <p data-i18n="lesson2Description">
+                            Understand how small, regular savings can add up.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            onclick="readLesson(1)"
+                            data-i18n="listenButton">
+
+                        Listen
+
+                    </button>
+
+                </article>
+
+                <article class="lesson-item">
+
+                    <div class="lesson-icon">🛡️</div>
+
+                    <div>
+
+                        <h3 data-i18n="lesson3Title">
+                            Recognising financial fraud
+                        </h3>
+
+                        <p data-i18n="lesson3Description">
+                            Learn why you should never share your PIN or OTP.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            onclick="readLesson(2)"
+                            data-i18n="listenButton">
+
+                        Listen
+
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p id="lessonStatus" class="notice" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- SAKHI AI MENTOR - VOICE ENABLED -->
+
+        <section class="panel dashboard-section mentor-panel">
+
+            <div class="mentor-heading">
+
+                <div class="mentor-avatar">🌸</div>
+
+                <div>
+
+                    <h2 data-i18n="mentorTitle">
+                        Sakhi AI Mentor
+                    </h2>
+
+                    <p data-i18n="mentorSubtitle">
+                        Your everyday learning companion
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="panel-description" data-i18n="mentorDescription">
+                Ask questions about everyday money management in your preferred language.
+            </p>
+
+            <div class="chat-messages"
+                 id="chatMessages"
+                 aria-live="polite"
+                 aria-label="Sakhi conversation">
+
+                <div class="chat-message bot" data-i18n="mentorWelcome">
+
+                    Vanakkam! You can ask me about income, expenses,
+                    savings goals and financial safety.
+
+                </div>
+
+            </div>
+
+            <!-- VOICE CONTROLS -->
+
+            <div class="mentor-voice-controls">
+
+                <button
+                    type="button"
+                    id="mentorMicButton"
+                    class="mentor-voice-button"
+                    aria-label="Ask Sakhi using your voice">
+
+                    🎙️
+                    <span id="mentorMicLabel">Ask by voice</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    id="mentorStopButton"
+                    class="mentor-stop-button"
+                    aria-label="Stop speaking"
+                    title="Stop speaking"
+                    disabled>
+
+                    ×
+                    <span>Stop</span>
+
+                </button>
+
+            </div>
+
+            <p
+                id="mentorVoiceStatus"
+                class="mentor-voice-status"
+                aria-live="polite">
+
+                You can speak or type your question.
+
+            </p>
+
+            <!-- TEXT INPUT -->
+
+            <form id="mentorForm" class="mentor-form">
+
+                <input class="mentor-input"
+                       id="mentorQuestion"
+                       type="text"
+                       maxlength="1000"
+                       placeholder="Type your question..."
+                       data-i18n-placeholder="mentorPlaceholder"
+                       autocomplete="off"
+                       required>
+
+                <button type="submit"
+                        id="mentorSendButton"
+                        data-i18n="sendButton">
+
+                    Send
+
+                </button>
+
+            </form>
+
+            <p class="mentor-note" data-i18n="mentorNote">
+
+                Your Sakhi mentor can explain everyday money concepts.
+                Never enter bank account details, passwords, PINs or OTPs.
+
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer class="dashboard-footer" data-i18n="dashboardFooter">
+
+    Sakhi — Save, learn and grow with confidence. 🌿
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+
+<script>
+
+// ==========================================
+// SAKHI DASHBOARD
+// ==========================================
+
+const dashboardLanguageCodes = {
+    en: "en-IN",
+    ta: "ta-IN",
+    hi: "hi-IN",
+    te: "te-IN",
+    kn: "kn-IN",
+    ml: "ml-IN",
+    bn: "bn-IN",
+    mr: "mr-IN"
+};
+
+function dashboardText(key) {
+    return typeof window.sakhiDashboardText === "function"
+        ? window.sakhiDashboardText(key)
+        : key;
+}
+
+
+// ==========================================
+// TRANSACTION DATABASE
+// ==========================================
+
+const transactionForm = document.getElementById("transactionForm");
+const transactionMessage = document.getElementById("transactionMessage");
+const addTransactionButton = document.getElementById("addTransactionButton");
+
+async function addTransaction(type, amount, description) {
+
+    const response = await fetch("/api/transactions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            type: type,
+            amount: amount,
+            description: description
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to save transaction.");
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// LOAD TRANSACTIONS
+// ==========================================
+
+async function loadSavedTransactions() {
+
+    const history = document.getElementById("savedTransactions");
+
+    try {
+
+        const response = await fetch("/api/transactions", {
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load transactions.");
+        }
+
+        document.getElementById("incomeTotal").textContent =
+            "₹" + Number(data.summary.income).toLocaleString("en-IN");
+
+        document.getElementById("expenseTotal").textContent =
+            "₹" + Number(data.summary.expenses).toLocaleString("en-IN");
+
+        document.getElementById("balanceTotal").textContent =
+            "₹" + Number(data.summary.balance).toLocaleString("en-IN");
+
+        displayTransactionHistory(data.transactions);
+
+    } catch (error) {
+
+        console.error("Transaction loading error:", error);
+
+        history.textContent =
+            "Unable to load transactions. Please refresh the page.";
+
+    }
+}
+
+
+// ==========================================
+// DISPLAY TRANSACTION HISTORY
+// ==========================================
+
+function displayTransactionHistory(transactions) {
+
+    const history = document.getElementById("savedTransactions");
+
+    history.replaceChildren();
+
+    if (!Array.isArray(transactions) || transactions.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.textContent = "No transactions recorded yet.";
+        history.appendChild(empty);
+
+        return;
+    }
+
+    transactions.forEach(transaction => {
+
+        const item = document.createElement("div");
+
+        item.style.display = "flex";
+        item.style.justifyContent = "space-between";
+        item.style.alignItems = "center";
+        item.style.gap = "12px";
+        item.style.padding = "14px 0";
+        item.style.borderBottom = "1px solid #eeeeee";
+
+        const details = document.createElement("div");
+
+        const description = document.createElement("strong");
+
+        description.textContent =
+            transaction.description ||
+            (transaction.type === "income" ? "Income" : "Expense");
+
+        const date = document.createElement("small");
+
+        date.textContent = transaction.created_at || "";
+        date.style.display = "block";
+        date.style.marginTop = "5px";
+        date.style.color = "#777777";
+
+        details.appendChild(description);
+        details.appendChild(date);
+
+        const amount = document.createElement("strong");
+
+        const isIncome = transaction.type === "income";
+
+        amount.textContent =
+            (isIncome ? "+ ₹" : "- ₹") +
+            Number(transaction.amount).toLocaleString("en-IN");
+
+        amount.style.color = isIncome ? "#16834A" : "#D45B4B";
+        amount.style.whiteSpace = "nowrap";
+
+        item.appendChild(details);
+        item.appendChild(amount);
+
+        history.appendChild(item);
+
+    });
+
+}
+
+
+// ==========================================
+// MANUAL TRANSACTION SUBMISSION
+// ==========================================
+
+transactionForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const type = document.getElementById("transactionType").value;
+
+    const amount = Number(
+        document.getElementById("transactionAmount").value
+    );
+
+    const description =
+        document.getElementById("transactionNote").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        transactionMessage.textContent = "Please enter a valid amount.";
+        return;
+    }
+
+    if (!description) {
+        transactionMessage.textContent = "Please enter a description.";
+        return;
+    }
+
+    addTransactionButton.disabled = true;
+    transactionMessage.textContent = "Saving transaction...";
+
+    try {
+
+        await addTransaction(type, amount, description);
+
+        transactionMessage.textContent =
+            "Transaction saved successfully!";
+
+        transactionForm.reset();
+
+        await loadSavedTransactions();
+
+    } catch (error) {
+
+        console.error("Transaction saving error:", error);
+
+        transactionMessage.textContent =
+            error.message || "Something went wrong.";
+
+    } finally {
+
+        addTransactionButton.disabled = false;
+
+    }
+
+});
+
+
+// ==========================================
+// MULTILINGUAL AI VOICE TRANSACTION SYSTEM
+// ==========================================
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+const voiceButton = document.getElementById("voiceButton");
+const voiceStatus = document.getElementById("voiceStatus");
+const transcriptBox = document.getElementById("voiceTranscript");
+const confirmArea = document.getElementById("confirmArea");
+
+const voiceType = document.getElementById("voiceTransactionType");
+const voiceAmount = document.getElementById("voiceTransactionAmount");
+const voiceDescription = document.getElementById("voiceTransactionDescription");
+
+let recognition = null;
+let pendingVoiceText = "";
+
+
+// ==========================================
+// SEND SPEECH TRANSCRIPT TO SARVAM NLP
+// ==========================================
+
+async function interpretVoiceTransaction(transcript, language) {
+
+    const response = await fetch("/api/interpret-transaction", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            text: transcript,
+            language: language
+        })
+
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            data.message || "Unable to understand your sentence."
+        );
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// DISPLAY AI INTERPRETATION
+// ==========================================
+
+function showVoicePreview(result) {
+
+    voiceType.value = result.type || "";
+
+    voiceAmount.value =
+        result.amount !== null && result.amount !== undefined
+            ? result.amount
+            : "";
+
+    voiceDescription.value = result.description || "";
+
+    const detectedType =
+        result.type ? result.type.toUpperCase() : "Not detected";
+
+    const detectedAmount =
+        result.amount !== null && result.amount !== undefined
+            ? "₹" + Number(result.amount).toLocaleString("en-IN")
+            : "Not detected";
+
+    const detectedDescription =
+        result.description || "Not detected";
+
+    document.getElementById("confirmText").textContent =
+        "You said: " + result.original +
+        "\n\nDetected type: " + detectedType +
+        "\nDetected amount: " + detectedAmount +
+        "\nDetected description: " + detectedDescription;
+
+    confirmArea.classList.add("visible");
+
+}
+
+
+// ==========================================
+// PROCESS VOICE TRANSCRIPT USING AI
+// ==========================================
+
+async function processVoiceTranscript(transcript) {
+
+    const language =
+        document.getElementById("languageSelect").value || "en";
+
+    pendingVoiceText = transcript;
+
+    transcriptBox.textContent = "You said: " + transcript;
+    transcriptBox.classList.add("visible");
+
+    confirmArea.classList.remove("visible");
+
+    voiceStatus.textContent =
+        "Sakhi is understanding your sentence...";
+
+    voiceButton.disabled = true;
+
+    try {
+
+        const result = await interpretVoiceTransaction(
+            transcript,
+            language
+        );
+
+        showVoicePreview(result);
+
+        if (result.type && result.amount !== null) {
+
+            voiceStatus.textContent =
+                "Sakhi understood your transaction. Please review the details.";
+
+        } else {
+
+            voiceStatus.textContent =
+                "Some details are unclear. Please complete the missing fields.";
+
+        }
+
+    } catch (error) {
+
+        console.error("AI interpretation error:", error);
+
+        voiceStatus.textContent =
+            error.message ||
+            "Unable to understand your voice entry. Please try again.";
+
+    } finally {
+
+        voiceButton.disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// INITIALIZE SPEECH RECOGNITION
+// ==========================================
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    voiceButton.addEventListener("click", function() {
+
+        const currentLanguage =
+            document.getElementById("languageSelect").value || "en";
+
+        recognition.lang =
+            dashboardLanguageCodes[currentLanguage] || "en-IN";
+
+        voiceStatus.textContent =
+            "Listening... Please speak naturally.";
+
+        voiceButton.disabled = true;
+
+        try {
+
+            recognition.start();
+
+        } catch (error) {
+
+            console.error("Voice recognition error:", error);
+
+            voiceStatus.textContent =
+                "Could not start voice recognition. Please try again.";
+
+            voiceButton.disabled = false;
+
+        }
+
+    });
+
+    recognition.onresult = async function(event) {
+
+        const transcript = event.results[0][0].transcript;
+
+        if (!transcript || !transcript.trim()) {
+
+            voiceStatus.textContent =
+                "No speech was detected. Please try again.";
+
+            voiceButton.disabled = false;
+            return;
+
+        }
+
+        await processVoiceTranscript(transcript.trim());
+
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Speech recognition error:", event.error);
+
+        if (event.error === "not-allowed") {
+
+            voiceStatus.textContent =
+                "Microphone permission is required. Please allow microphone access.";
+
+        } else if (event.error === "no-speech") {
+
+            voiceStatus.textContent =
+                "No speech detected. Please try speaking again.";
+
+        } else if (event.error === "network") {
+
+            voiceStatus.textContent =
+                "Speech recognition network error. Please check your internet connection.";
+
+        } else {
+
+            voiceStatus.textContent =
+                "Voice recognition failed. Please try again.";
+
+        }
+
+    };
+
+    recognition.onend = function() {
+        voiceButton.disabled = false;
+    };
+
+} else {
+
+    voiceButton.disabled = true;
+
+    voiceStatus.textContent =
+        "Speech recognition is not supported in this browser. Please use manual entry.";
+
+}
+
+
+// ==========================================
+// CONFIRM AI INTERPRETED TRANSACTION
+// ==========================================
+
+document.getElementById("confirmButton")
+    .addEventListener("click", function() {
+
+        const type = voiceType.value;
+        const amount = Number(voiceAmount.value);
+        const description = voiceDescription.value.trim();
+
+        if (!["income", "expense"].includes(type)) {
+
+            voiceStatus.textContent =
+                "Please select whether this is income or expense.";
+
+            voiceType.focus();
+            return;
+
+        }
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+
+            voiceStatus.textContent =
+                "Please enter a valid amount.";
+
+            voiceAmount.focus();
+            return;
+
+        }
+
+        if (!description) {
+
+            voiceStatus.textContent =
+                "Please enter a transaction description.";
+
+            voiceDescription.focus();
+            return;
+
+        }
+
+        document.getElementById("transactionType").value = type;
+        document.getElementById("transactionAmount").value = amount;
+        document.getElementById("transactionNote").value = description;
+
+        confirmArea.classList.remove("visible");
+
+        voiceStatus.textContent =
+            "Details added to your transaction form. Please click Add entry to save.";
+
+        document.getElementById("transactionForm").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+
+// ==========================================
+// CANCEL VOICE PREVIEW
+// ==========================================
+
+document.getElementById("cancelButton")
+    .addEventListener("click", function() {
+
+        pendingVoiceText = "";
+
+        confirmArea.classList.remove("visible");
+        transcriptBox.classList.remove("visible");
+
+        voiceStatus.textContent = "Voice entry cancelled.";
+
+    });
+
+
+// ==========================================
+// SAVINGS GOAL
+// ==========================================
+
+document.getElementById("goalForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("goalName").value ||
+            dashboardText("defaultGoal");
+
+        const target = Number(
+            document.getElementById("goalTargetInput").value
+        );
+
+        const saved = Number(
+            document.getElementById("goalSavedInput").value
+        );
+
+        if (
+            !Number.isFinite(target) ||
+            !Number.isFinite(saved) ||
+            target <= 0 ||
+            saved < 0 ||
+            saved > target
+        ) {
+            document.getElementById("goalMessage").textContent =
+                "Please enter valid savings amounts.";
+            return;
+        }
+
+        const percent = Math.min(100, (saved / target) * 100);
+
+        document.getElementById("goalLabel").textContent = name;
+
+        document.getElementById("goalPercent").textContent =
+            Math.round(percent) + "%";
+
+        document.getElementById("goalBar").style.width =
+            percent + "%";
+
+        document.getElementById("goalSaved").textContent =
+            dashboardText("savedText") + ": ₹" +
+            saved.toLocaleString("en-IN");
+
+        document.getElementById("goalTarget").textContent =
+            dashboardText("targetText") + ": ₹" +
+            target.toLocaleString("en-IN");
+
+        document.getElementById("goalMessage").textContent =
+            dashboardText("goalUpdated");
+
+    });
+
+
+// ==========================================
+// FINANCIAL LESSONS
+// ==========================================
+
+const lessons = [
+
+    {
+        en: "Income is the money you receive. Expenses are the money you spend. Recording both can help you understand your everyday money.",
+        ta: "வரவு என்பது உங்களுக்கு கிடைக்கும் பணம். செலவு என்பது நீங்கள் செலவிடும் பணம். இரண்டையும் பதிவு செய்வது உங்கள் பணத்தைப் புரிந்துகொள்ள உதவும்.",
+        hi: "आय वह पैसा है जो आपको मिलता है। खर्च वह पैसा है जिसे आप खर्च करते हैं। दोनों का हिसाब रखने से आपको अपने पैसों को समझने में मदद मिलती है।",
+        te: "ఆదాయం అంటే మీకు వచ్చే డబ్బు. ఖర్చు అంటే మీరు ఖర్చు చేసే డబ్బు. రెండింటినీ నమోదు చేయడం మీ డబ్బును అర్థం చేసుకోవడానికి సహాయపడుతుంది.",
+        kn: "ಆದಾಯ ಎಂದರೆ ನಿಮಗೆ ಬರುವ ಹಣ. ಖರ್ಚು ಎಂದರೆ ನೀವು ಖರ್ಚು ಮಾಡುವ ಹಣ. ಎರಡನ್ನೂ ದಾಖಲಿಸುವುದು ನಿಮ್ಮ ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+        ml: "വരുമാനം എന്നത് നിങ്ങൾക്ക് ലഭിക്കുന്ന പണമാണ്. ചെലവ് എന്നത് നിങ്ങൾ ചെലവഴിക്കുന്ന പണമാണ്. രണ്ടും രേഖപ്പെടുത്തുന്നത് നിങ്ങളുടെ പണം മനസ്സിലാക്കാൻ സഹായിക്കും.",
+        bn: "আয় হলো আপনার কাছে আসা টাকা। খরচ হলো আপনি যে টাকা ব্যয় করেন। দুটির হিসাব রাখলে আপনার অর্থ বুঝতে সাহায্য করবে।",
+        mr: "उत्पन्न म्हणजे तुम्हाला मिळणारे पैसे. खर्च म्हणजे तुम्ही खर्च केलेले पैसे. दोन्हींची नोंद ठेवल्याने तुमचे पैसे समजण्यास मदत होते।"
+    },
+
+    {
+        en: "A savings goal is something you plan to save towards. You can track your progress and adjust your plan when needed.",
+        ta: "சேமிப்பு இலக்கு என்பது நீங்கள் சேமிக்கத் திட்டமிடும் ஒரு நோக்கம். உங்கள் முன்னேற்றத்தைக் கண்காணித்து தேவைக்கேற்ப திட்டத்தை மாற்றலாம்.",
+        hi: "बचत का लक्ष्य वह उद्देश्य है जिसके लिए आप पैसे बचाते हैं। आप अपनी प्रगति देख सकते हैं और ज़रूरत पड़ने पर योजना बदल सकते हैं।",
+        te: "పొదుపు లక్ష్యం అంటే మీరు డబ్బు ఆదా చేయాలని నిర్ణయించుకున్న లక్ష్యం. మీ పురోగతిని చూసి అవసరమైతే ప్రణాళికను మార్చుకోవచ్చు.",
+        kn: "ಉಳಿತಾಯದ ಗುರಿ ಎಂದರೆ ನೀವು ಹಣ ಉಳಿಸಲು ಯೋಜಿಸುವ ಉದ್ದೇಶ. ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಗಮನಿಸಿ ಅಗತ್ಯವಿದ್ದರೆ ಯೋಜನೆಯನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
+        ml: "സമ്പാദ്യ ലക്ഷ്യം എന്നത് നിങ്ങൾ പണം മാറ്റിവയ്ക്കാൻ തീരുമാനിക്കുന്ന കാര്യമാണ്. നിങ്ങളുടെ പുരോഗതി പരിശോധിച്ച് ആവശ്യമെങ്കിൽ പദ്ധതി മാറ്റാം.",
+        bn: "সঞ্চয়ের লক্ষ্য হলো যে উদ্দেশ্যে আপনি টাকা জমাতে চান। আপনি অগ্রগতি দেখতে পারেন এবং প্রয়োজনে পরিকল্পনা বদলাতে পারেন।",
+        mr: "बचतीचे उद्दिष्ट म्हणजे ज्या कारणासाठी तुम्ही पैसे साठवता ते ध्येय. तुम्ही प्रगती पाहू शकता आणि गरजेनुसार योजना बदलू शकता."
+    },
+
+    {
+        en: "Never share your bank PIN, password or OTP with anyone. Be careful with unexpected calls and messages asking for money.",
+        ta: "உங்கள் வங்கி PIN, கடவுச்சொல் அல்லது OTP-ஐ யாரிடமும் பகிர வேண்டாம். பணம் கேட்கும் எதிர்பாராத அழைப்புகள் மற்றும் செய்திகளிடம் கவனமாக இருங்கள்.",
+        hi: "अपना बैंक PIN, पासवर्ड या OTP किसी के साथ साझा न करें। पैसे माँगने वाले अनजान कॉल और संदेशों से सावधान रहें।",
+        te: "మీ బ్యాంక్ PIN, పాస్‌వర్డ్ లేదా OTPని ఎవరితోనూ పంచుకోకండి. డబ్బు అడిగే అనుకోని కాల్స్ మరియు సందేశాల పట్ల జాగ్రత్తగా ఉండండి.",
+        kn: "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ PIN, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ಹಣ ಕೇಳುವ ಅನಿರೀಕ್ಷಿತ ಕರೆಗಳು ಮತ್ತು ಸಂದೇಶಗಳ ಬಗ್ಗೆ ಎಚ್ಚರಿಕೆಯಿಂದಿರಿ.",
+        ml: "നിങ്ങളുടെ ബാങ്ക് PIN, പാസ്‌വേഡ് അല്ലെങ്കിൽ OTP ആരുമായും പങ്കിടരുത്. പണം ആവശ്യപ്പെടുന്ന അപ്രതീക്ഷിത കോളുകളെയും സന്ദേശങ്ങളെയും ശ്രദ്ധിക്കുക.",
+        bn: "আপনার ব্যাঙ্কের PIN, পাসওয়ার্ড বা OTP কারও সঙ্গে ভাগ করবেন না। টাকা চেয়ে আসা অপ্রত্যাশিত কল ও বার্তা সম্পর্কে সতর্ক থাকুন।",
+        mr: "तुमचा बँक PIN, पासवर्ड किंवा OTP कोणाशीही शेअर करू नका. पैसे मागणारे अनपेक्षित कॉल आणि संदेश यांच्याबाबत सावध राहा."
+    }
+
+];
+
+
+// ==========================================
+// READ LESSON
+// ==========================================
+
+function readLesson(index) {
+
+    const status = document.getElementById("lessonStatus");
+
+    if (!("speechSynthesis" in window)) {
+
+        status.textContent =
+            "Speech playback is not supported in this browser.";
+
+        return;
+
+    }
+
+    const language =
+        document.getElementById("languageSelect").value || "en";
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        lessons[index][language] || lessons[index].en
+    );
+
+    speech.lang =
+        dashboardLanguageCodes[language] || "en-IN";
+
+    speech.onstart = function() {
+        status.textContent = dashboardText("lessonPlaying");
+    };
+
+    speech.onend = function() {
+        status.textContent = dashboardText("lessonFinished");
+    };
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+// ==========================================
+// SAKHI AI MENTOR - MULTILINGUAL VOICE
+// ==========================================
+
+const mentorForm = document.getElementById("mentorForm");
+const mentorInput = document.getElementById("mentorQuestion");
+const mentorMessages = document.getElementById("chatMessages");
+const mentorSendButton = document.getElementById("mentorSendButton");
+
+const mentorMicButton = document.getElementById("mentorMicButton");
+const mentorMicLabel = document.getElementById("mentorMicLabel");
+const mentorStopButton = document.getElementById("mentorStopButton");
+const mentorVoiceStatus = document.getElementById("mentorVoiceStatus");
+
+let mentorHistory = [];
+let mentorRecognition = null;
+
+let mentorIsListening = false;
+let mentorIsSpeaking = false;
+let mentorRequestInProgress = false;
+
+let mentorPageActive = !document.hidden;
+let mentorSpeechGeneration = 0;
+
+
+// ==========================================
+// MENTOR LANGUAGE
+// ==========================================
+
+function getMentorLanguage() {
+
+    return document.getElementById("languageSelect").value || "en";
+
+}
+
+function getMentorSpeechLanguage() {
+
+    return dashboardLanguageCodes[getMentorLanguage()] || "en-IN";
+
+}
+
+
+// ==========================================
+// STOP MENTOR SPEECH
+// ==========================================
+
+function stopMentorSpeech() {
+
+    mentorSpeechGeneration++;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    mentorIsSpeaking = false;
+
+    mentorStopButton.disabled = true;
+
+}
+
+
+// ==========================================
+// STOP MENTOR RECOGNITION
+// ==========================================
+
+function stopMentorRecognition() {
+
+    if (mentorRecognition && mentorIsListening) {
+
+        try {
+            mentorRecognition.abort();
+        } catch (error) {
+            console.log("Mentor microphone already stopped.");
+        }
+
+    }
+
+    mentorIsListening = false;
+
+    mentorMicButton.classList.remove("listening");
+
+    mentorMicLabel.textContent = "Ask by voice";
+
+}
+
+
+// ==========================================
+// STOP ALL MENTOR MEDIA
+// ==========================================
+
+function stopMentorMedia() {
+
+    stopMentorSpeech();
+
+    stopMentorRecognition();
+
+}
+
+
+// ==========================================
+// SPEAK MENTOR RESPONSE
+// ==========================================
+
+function speakMentorResponse(text) {
+
+    if (!mentorPageActive || document.hidden) {
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+
+        mentorVoiceStatus.textContent =
+            "Speech playback is not supported in this browser.";
+
+        return;
+
+    }
+
+    if (!text || !text.trim()) {
+        return;
+    }
+
+    stopMentorSpeech();
+
+    const currentGeneration = mentorSpeechGeneration;
+
+    const language = getMentorSpeechLanguage();
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = language;
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const matchingVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === language.toLowerCase()
+    ) || voices.find(voice =>
+        voice.lang.toLowerCase().startsWith(
+            language.split("-")[0].toLowerCase()
+        )
+    );
+
+    if (matchingVoice) {
+        speech.voice = matchingVoice;
+    }
+
+    speech.onstart = function() {
+
+        if (
+            currentGeneration !== mentorSpeechGeneration ||
+            !mentorPageActive ||
+            document.hidden
+        ) {
+            return;
+        }
+
+        mentorIsSpeaking = true;
+
+        mentorStopButton.disabled = false;
+
+        mentorVoiceStatus.textContent =
+            "Sakhi is speaking...";
+
+    };
+
+    speech.onend = function() {
+
+        if (currentGeneration !== mentorSpeechGeneration) {
+            return;
+        }
+
+        mentorIsSpeaking = false;
+
+        mentorStopButton.disabled = true;
+
+        mentorVoiceStatus.textContent =
+            "Sakhi has finished speaking.";
+
+    };
+
+    speech.onerror = function(event) {
+
+        if (currentGeneration !== mentorSpeechGeneration) {
+            return;
+        }
+
+        mentorIsSpeaking = false;
+
+        mentorStopButton.disabled = true;
+
+        if (
+            event.error !== "canceled" &&
+            event.error !== "interrupted"
+        ) {
+            mentorVoiceStatus.textContent =
+                "Speech playback is unavailable. You can read the response above.";
+        }
+
+    };
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+// ==========================================
+// ADD MENTOR MESSAGE
+// ==========================================
+
+function addMentorMessage(text, sender, extraClass = "") {
+
+    const message = document.createElement("div");
+
+    message.className =
+        "chat-message " + sender +
+        (extraClass ? " " + extraClass : "");
+
+    const messageText = document.createElement("div");
+
+    messageText.textContent = text;
+
+    message.appendChild(messageText);
+
+    if (sender === "bot" && extraClass !== "loading") {
+
+        const actions = document.createElement("div");
+
+        actions.className = "mentor-message-actions";
+
+        const speakButton = document.createElement("button");
+
+        speakButton.type = "button";
+
+        speakButton.className = "mentor-speak-button";
+
+        speakButton.textContent = "🔊 Listen";
+
+        speakButton.setAttribute(
+            "aria-label",
+            "Listen to this answer"
+        );
+
+        speakButton.addEventListener("click", function() {
+            speakMentorResponse(text);
+        });
+
+        actions.appendChild(speakButton);
+
+        message.appendChild(actions);
+
+    }
+
+    mentorMessages.appendChild(message);
+
+    mentorMessages.scrollTop = mentorMessages.scrollHeight;
+
+    return message;
+
+}
+
+
+// ==========================================
+// SEND QUESTION TO FLASK AND SARVAM AI
+// ==========================================
+
+async function sendMentorMessage(question) {
+
+    const language = getMentorLanguage();
+
+    const response = await fetch("/api/mentor-chat", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+            message: question,
+
+            language: language,
+
+            history: mentorHistory.slice(-8)
+
+        })
+
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+
+        throw new Error(
+            data.message ||
+            "Sakhi could not respond. Please try again."
+        );
+
+    }
+
+    if (
+        typeof data.reply !== "string" ||
+        !data.reply.trim()
+    ) {
+        throw new Error("Sakhi returned an empty response.");
+    }
+
+    return data.reply.trim();
+
+}
+
+
+// ==========================================
+// PROCESS MENTOR QUESTION
+// ==========================================
+
+async function processMentorQuestion(question) {
+
+    if (mentorRequestInProgress || !mentorPageActive) {
+        return;
+    }
+
+    question = question.trim();
+
+    if (!question) {
+        return;
+    }
+
+    stopMentorSpeech();
+
+    stopMentorRecognition();
+
+    mentorRequestInProgress = true;
+
+    addMentorMessage(question, "user");
+
+    mentorInput.value = "";
+
+    mentorSendButton.disabled = true;
+
+    mentorMicButton.disabled = true;
+
+    mentorInput.disabled = true;
+
+    const loadingMessage = addMentorMessage(
+        "Sakhi is thinking... 🌸",
+        "bot",
+        "loading"
+    );
+
+    try {
+
+        const reply = await sendMentorMessage(question);
+
+        loadingMessage.remove();
+
+        addMentorMessage(reply, "bot");
+
+        mentorHistory.push({
+            role: "user",
+            content: question
+        });
+
+        mentorHistory.push({
+            role: "assistant",
+            content: reply
+        });
+
+        mentorHistory = mentorHistory.slice(-8);
+
+        if (mentorPageActive && !document.hidden) {
+            speakMentorResponse(reply);
+        }
+
+    } catch (error) {
+
+        console.error("Sakhi mentor error:", error);
+
+        loadingMessage.remove();
+
+        addMentorMessage(
+            error.message ||
+            "Sorry, Sakhi could not respond right now.",
+            "bot"
+        );
+
+        mentorVoiceStatus.textContent =
+            "Sakhi could not answer. Please try again.";
+
+    } finally {
+
+        mentorRequestInProgress = false;
+
+        mentorSendButton.disabled = false;
+
+        mentorMicButton.disabled = !mentorRecognition;
+
+        mentorInput.disabled = false;
+
+        if (mentorPageActive && !document.hidden) {
+            mentorInput.focus();
+        }
+
+    }
+
+}
+
+
+// ==========================================
+// TEXT QUESTION SUBMISSION
+// ==========================================
+
+mentorForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const question = mentorInput.value.trim();
+
+    if (!question) {
+        return;
+    }
+
+    processMentorQuestion(question);
+
+});
+
+
+// ==========================================
+// MENTOR VOICE RECOGNITION
+// ==========================================
+
+const MentorSpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (MentorSpeechRecognition) {
+
+    mentorRecognition = new MentorSpeechRecognition();
+
+    mentorRecognition.continuous = false;
+    mentorRecognition.interimResults = false;
+    mentorRecognition.maxAlternatives = 1;
+
+    mentorRecognition.onstart = function() {
+
+        mentorIsListening = true;
+
+        mentorMicButton.classList.add("listening");
+
+        mentorMicLabel.textContent = "Listening...";
+
+        mentorVoiceStatus.textContent =
+            "Sakhi is listening. Please speak your question.";
+
+    };
+
+    mentorRecognition.onresult = function(event) {
+
+        const transcript = event.results[0][0].transcript;
+
+        if (transcript && transcript.trim()) {
+
+            mentorVoiceStatus.textContent =
+                "You said: " + transcript;
+
+            processMentorQuestion(transcript.trim());
+
+        } else {
+
+            mentorVoiceStatus.textContent =
+                "No speech detected. Please try again.";
+
+        }
+
+    };
+
+    mentorRecognition.onerror = function(event) {
+
+        console.error("Mentor recognition error:", event.error);
+
+        if (event.error === "not-allowed") {
+
+            mentorVoiceStatus.textContent =
+                "Please allow microphone access in your browser.";
+
+        } else if (event.error === "no-speech") {
+
+            mentorVoiceStatus.textContent =
+                "No speech detected. Please try again.";
+
+        } else if (event.error === "network") {
+
+            mentorVoiceStatus.textContent =
+                "Voice recognition network error. Check your internet connection.";
+
+        } else if (event.error !== "aborted") {
+
+            mentorVoiceStatus.textContent =
+                "Voice recognition failed. Please try again.";
+
+        }
+
+    };
+
+    mentorRecognition.onend = function() {
+
+        mentorIsListening = false;
+
+        mentorMicButton.classList.remove("listening");
+
+        mentorMicLabel.textContent = "Ask by voice";
+
+    };
+
+} else {
+
+    mentorMicButton.disabled = true;
+
+    mentorVoiceStatus.textContent =
+        "Voice recognition is not supported in this browser. You can type your question instead.";
+
+}
+
+
+// ==========================================
+// START MENTOR VOICE INPUT
+// ==========================================
+
+mentorMicButton.addEventListener("click", function() {
+
+    if (!mentorRecognition || mentorRequestInProgress) {
+        return;
+    }
+
+    if (!mentorPageActive || document.hidden) {
+        return;
+    }
+
+    stopMentorSpeech();
+
+    if (mentorIsListening) {
+
+        stopMentorRecognition();
+
+        return;
+
+    }
+
+    mentorRecognition.lang = getMentorSpeechLanguage();
+
+    try {
+
+        mentorRecognition.start();
+
+    } catch (error) {
+
+        console.error("Mentor microphone error:", error);
+
+        mentorVoiceStatus.textContent =
+            "Unable to start the microphone. Please try again.";
+
+    }
+
+});
+
+
+// ==========================================
+// STOP SPEECH BUTTON
+// ==========================================
+
+mentorStopButton.addEventListener("click", function() {
+
+    stopMentorSpeech();
+
+    mentorVoiceStatus.textContent =
+        "Speech stopped.";
+
+});
+
+
+// ==========================================
+// LANGUAGE CHANGE
+// ==========================================
+
+document.getElementById("languageSelect")
+    .addEventListener("change", function() {
+
+        stopMentorMedia();
+
+        mentorVoiceStatus.textContent =
+            "Language changed. You can ask a new question.";
+
+    });
+
+
+// ==========================================
+// STOP MEDIA WHEN PAGE IS HIDDEN
+// ==========================================
+
+document.addEventListener("visibilitychange", function() {
+
+    if (document.hidden) {
+
+        mentorPageActive = false;
+
+        stopMentorMedia();
+
+    } else {
+
+        mentorPageActive = true;
+
+    }
+
+});
+
+
+// ==========================================
+// STOP MEDIA WHEN LEAVING PAGE
+// ==========================================
+
+window.addEventListener("pagehide", function() {
+
+    mentorPageActive = false;
+
+    stopMentorMedia();
+
+});
+
+
+// ==========================================
+// STOP MEDIA WHEN PAGE IS RESTORED
+// ==========================================
+
+window.addEventListener("pageshow", function() {
+
+    stopMentorMedia();
+
+    mentorPageActive = !document.hidden;
+
+});
+
+
+// ==========================================
+// STOP BEFORE NAVIGATION
+// ==========================================
+
+window.addEventListener("beforeunload", function() {
+
+    mentorPageActive = false;
+
+    stopMentorMedia();
+
+});
+
+
+// ==========================================
+// INITIALIZE DASHBOARD
+// ==========================================
+
+loadSavedTransactions();
+
+</script>
+
+</body>
+</html>
